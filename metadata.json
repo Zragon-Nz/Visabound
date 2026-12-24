@@ -1,0 +1,6 @@
+{
+  "name": "Aetherpass",
+  "description": "A fantasy turn-based roguelike and diplomatic gacha game styled as an interactive architectural travel passport.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
