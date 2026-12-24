@@ -1,0 +1,26 @@
+Visabound — Realm Transit RoguelikeA fantasy turn-based roguelike and diplomatic gacha game wrapped inside an interactive architectural travel passport.In Visabound, every menu, roster sheet, shop, and achievement ledger lives inside a 10-spread passport booklet with 3D page-flip transitions. Assemble three-unit Courier squads, cross four distinct worlds, trigger elemental reactions in tactical turn-based combat, and stamp your way through six playable modes.Core FeaturesInteractive Passport Booklet UI10 Passport Spreads: Identity, Duty-Free, Quests & Pacts, Embassy, Roster, Re-Audit, Visa Stamps, Registry, Archive, and Daily.Tactile Transitions: Single-tree 3D page-flip engine (FlipLeafTransition), realistic passport cover opening animation, playable story prologue, and airport scanner / transit sequences between worlds.Personalization: Customizable passport cover materials, endpaper patterns, bearer titles, ICAO TD3 MRZ passport encoding, and holographic foil Courier variants usable as bearer portraits.Worlds & Game ModesVisabound spans 4 Worlds—Meridian Concourse, Aurelia of the Sunken Tides, Cinderveil Caldera, and Sylvanglass Canopy—across 6 Game Modes:ModeStructureWorld CampaignTraverse 3 escalating Wards in a chosen World to defeat its Sovereign Boss.Boss Rush4 consecutive Elite and Sovereign Boss gauntlets with Sanctuary and Shop breaks.Draft ScrambleDraft 3 random Couriers (including unowned 5-star trials) plus 2 starter Relics.Pact TrialDeploy with active Border Pacts and Restriction Quests for amplified Ink and Marks.Daily ContractRotating daily challenge runs paired with the Daily Checkpoint spread.Endless OverstayEscalating endless transit gauntlet testing late-game synergy and relic builds.Tactical Combat & Dual-Layer Gacha32 Couriers across 4 Elements (Cinder, Verdant, Frost, Chrono) and 4 Elemental Reactions (Thermal Shock, Wildfire Detonation, Permafrost Root, Temporal Echo), documented in the in-game Synergy Manual.Deep Loadouts: Pair Couriers with Traits, Equipment Charters, Ward Seals, Consumables, and Border Pacts.Meta-Progression & Social Systems: Collect 48 Visa Stamps, spend currency in the in-passport Duty-Free Exchange, level Courier Bond XP lore, and connect through the Diplomatic Registry (Fellow Envoys, shareable passport codes, and weekly Joint Raids).Controls & ShortcutsPassport Spreads: Click tabs or press [ / ] (or Alt + Left / Alt + Right) to flip pages.Cover & Travel Sequences: Press Enter, Space, or Escape to open or advance transitions.Combat & Expedition Modals: Full mouse/touch support plus keyboard navigation (Arrow keys / WASD to select targets or actions, Escape to close menus or dismiss relays).Handbook: Left / Right arrows to browse pages, Escape to close.Tech StackFrontend: React 19, TypeScript, Vite 8, Tailwind CSS 4, Lucide ReactConsular & Registry Middleware: Custom Vite dev/preview server middleware (src/server/authStore.ts, src/server/envoyRegistry.ts)AI Integration: @google/genai (configured via GEMINI_API_KEY)Getting StartedPrerequisitesNode.js (v18+ recommended)npmInstallation & Local RunInstall dependencies:npm install
+Create a .env.local file in the project root (see .env.example) and add your Gemini API key if using AI-backed features:GEMINI_API_KEY="YOUR_GEMINI_API_KEY"
+APP_URL="http://localhost:3000"
+Start the local development server (runs on port 3000):npm run dev
+Available ScriptsCommandDescriptionnpm run devStart Vite dev server on 0.0.0.0:3000 with Consular Auth & Envoy Registry middleware.npm run buildBuild the production bundle into dist/ and copy unbundled src/assets.npm run previewPreview the production build locally with middleware attached.npm run lintRun TypeScript type-checking (tsc --noEmit).npm run cleanRemove dist/ and compiled server.js.Project Structuresrc/
+├── App.tsx                     # Root game shell, cover flow, and expedition routing
+├── components/
+│   ├── PassportBooklet.tsx     # 10-spread passport container & keyboard navigation
+│   ├── FlipLeafTransition.tsx  # 3D page-flip transition engine
+│   ├── PassportCover.tsx       # Interactive passport cover & opening animation
+│   ├── PrologueSequence.tsx    # Story prologue sequence
+│   ├── WorldTravelSequence.tsx # Airport scanner & realm transit animations
+│   ├── SynergyManualModal.tsx  # Elemental reaction & synergy reference
+│   ├── expedition/             # Ward map, combat arena, VFX, shop, shrine & sanctuary modals
+│   └── spreads/                # All 10 passport spreads (Identity, Duty-Free, Embassy, etc.)
+├── game/
+│   ├── engine.ts               # Core roguelike combat, gacha, and progression engine
+│   ├── engine.test.ts          # Engine unit tests
+│   ├── types.ts                # Core TypeScript game definitions
+│   └── data*.ts                # Worlds, 32 Couriers, 48 Stamps, Reactions, Pacts & Duty-Free data
+├── server/
+│   ├── authStore.ts            # Consular session & passport auth middleware
+│   ├── auth.test.ts            # Auth middleware tests
+│   └── envoyRegistry.ts        # Diplomatic Registry & Fellow Envoy middleware
+└── utils/                      # Audio, storage, auth client, envoy directory & world art helpers
+LicenseAll rights reserved — update this section with your chosen license (e.g., MIT) before publishing publicly.
